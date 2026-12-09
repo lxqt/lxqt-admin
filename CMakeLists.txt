@@ -15,8 +15,8 @@ set(LIB_INSTALL_DIR "lib${LIB_SUFFIX}" CACHE PATH "Installation path for librari
 set(LXQT_MINIMUM_VERSION "2.5.0")
 set(QT_MINIMUM_VERSION "6.10.0")
 
-find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
+find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(PolkitQt6-1 REQUIRED)
 
 # Patch Version
@@ -27,8 +27,6 @@ add_definitions(
     "-DLXQT_ADMIN_VERSION=\"${LXQT_ADMIN_VERSION}\""
 )
 
-include(LXQtPreventInSourceBuilds)
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
 include(LXQtTranslate)
 
 if(${CMAKE_SYSTEM_NAME} MATCHES "OpenBSD" OR ${CMAKE_SYSTEM_NAME} MATCHES "NetBSD")
