@@ -24,9 +24,6 @@ set(lxqt-admin-user_UIS
     groupdialog.ui
 )
 
-qt6_wrap_cpp(MOCS ${lxqt-admin-user_MOCS})
-qt6_wrap_ui(UIS ${lxqt-admin-user_UIS})
-
 # Translations **********************************
 lxqt_translate_ts(lxqt-admin-user_QM_FILES
     UPDATE_TRANSLATIONS
@@ -51,8 +48,7 @@ lxqt_app_translation_loader(lxqt-admin-user_QM_LOADER lxqt-admin-user)
 
 add_executable(lxqt-admin-user
     ${lxqt-admin-user_SRCS}
-    ${UIS}
-    ${MOCS}
+    ${lxqt-admin-user_MOCS}
     ${DESKTOP_FILES}
     ${lxqt-admin-user_QM_FILES}
     ${lxqt-admin-user_QM_LOADER}

@@ -34,9 +34,6 @@ set(lxqt-admin-time_UIS
     timezone.ui
 )
 
-qt6_wrap_cpp(MOCS ${lxqt-admin-time_MOCS})
-qt6_wrap_ui(UIS ${lxqt-admin-time_UIS})
-
 # Translations **********************************
 lxqt_translate_ts(lxqt-admin-time_QM_FILES
     UPDATE_TRANSLATIONS
@@ -68,8 +65,7 @@ endif()
 
 add_executable(lxqt-admin-time
     ${lxqt-admin-time_SRCS}
-    ${UIS}
-    ${MOCS}
+    ${lxqt-admin-time_MOCS}
     ${DESKTOP_FILES}
     ${lxqt-admin-time_QM_FILES}
     ${lxqt-admin-time_QM_LOADER}
