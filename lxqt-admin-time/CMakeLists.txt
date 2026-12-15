@@ -1,8 +1,3 @@
-# build static helper class first
-include_directories (
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 set(lxqt-admin-time_HDRS
     timeadmindialog.h
     datetime.h

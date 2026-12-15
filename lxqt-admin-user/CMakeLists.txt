@@ -1,8 +1,3 @@
-# build static helper class first
-include_directories(
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 set(lxqt-admin-user_SRCS
     main.cpp
     mainwindow.cpp
