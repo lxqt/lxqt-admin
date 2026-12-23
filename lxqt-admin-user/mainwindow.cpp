@@ -46,15 +46,16 @@ MainWindow::MainWindow():
 
 #ifdef Q_OS_FREEBSD //Disable group gpasswd for FreeBSD
     connect(ui.tabWidget, &QTabWidget::currentChanged, [this](int index) {
-        if(index==1) {
-            ui.actionChangePasswd->setEnabled(false);
-        } else {
-            ui.actionChangePasswd->setEnabled(true);
-        }
+        ui.actionChangePasswd->setEnabled(index != 1);
     });
 #endif
+
     connect(ui.userList, &QListWidget::activated, this, &MainWindow::onRowActivated);
     connect(ui.groupList, &QListWidget::activated, this, &MainWindow::onRowActivated);
+    connect(ui.userList, &QTreeWidget::itemSelectionChanged, this, &MainWindow::onRowSelected);
+    connect(ui.groupList, &QTreeWidget::itemSelectionChanged, this, &MainWindow::onRowSelected);
+    onRowSelected();
+
     connect(ui.showSystemUsers, &QCheckBox::checkStateChanged, this, &MainWindow::reload);
     connect(mUserManager, &UserManager::changed, this, &MainWindow::reload);
     reload();
@@ -81,7 +82,8 @@ void MainWindow::reloadUsers()
             item->setData(1, Qt::DisplayRole, uid);
             item->setData(2, Qt::DisplayRole, user->fullName());
             GroupInfo* group = mUserManager->findGroupInfo(user->gid());
-            if(group != nullptr) {
+            if(group != nullptr)
+            {
                 item->setData(3, Qt::DisplayRole, group->name());
             }
             item->setData(4, Qt::DisplayRole, user->homeDir());
@@ -112,7 +114,8 @@ void MainWindow::reloadGroups()
     ui.groupList->addTopLevelItems(items);
 }
 
-void MainWindow::reload() {
+void MainWindow::reload()
+{
     reloadUsers();
     reloadGroups();
 }
@@ -148,7 +151,8 @@ void MainWindow::onAdd()
             if(mUserManager->addUser(&newUser))
             {
                 QByteArray newPasswd;
-                if(getNewPassword(newUser.name(), newPasswd)) {
+                if(getNewPassword(newUser.name(), newPasswd))
+                {
                     mUserManager->changePassword(&newUser, newPasswd);
                 }
             }
@@ -199,20 +203,25 @@ void MainWindow::onDelete()
     }
 }
 
-bool MainWindow::getNewPassword(const QString& name, QByteArray& passwd) {
+bool MainWindow::getNewPassword(const QString& name, QByteArray& passwd)
+{
     QInputDialog dlg(this);
     dlg.setWindowTitle(tr("Change Password"));
     dlg.setTextEchoMode(QLineEdit::Password);
     dlg.setLabelText(tr("Input the new password for %1:").arg(name));
     QLineEdit* edit = dlg.findChild<QLineEdit*>(QString());
-    if(edit) {
+    if(edit)
+    {
         // NOTE: do we need to add a validator to limit the input?
         // QRegExpValidator* validator = new QRegExpValidator(QRegExp(QStringLiteral("\\w*")), edit);
         // edit->setValidator(validator);
     }
-    if(dlg.exec() == QDialog::Accepted) {
+
+    if(dlg.exec() == QDialog::Accepted)
+    {
         passwd = dlg.textValue().toUtf8();
-        if(passwd.isEmpty()) {
+        if(passwd.isEmpty())
+        {
             if(QMessageBox::question(this, tr("Confirm"), tr("Are you sure you want to set a empty password?"), QMessageBox::Ok|QMessageBox::Cancel) != QMessageBox::Ok)
                 return false;
         }
@@ -221,7 +230,8 @@ bool MainWindow::getNewPassword(const QString& name, QByteArray& passwd) {
     return false;
 }
 
-void MainWindow::onChangePasswd() {
+void MainWindow::onChangePasswd()
+{
     QString name;
     UserInfo* user = nullptr;
     GroupInfo* group = nullptr;
@@ -251,13 +261,13 @@ void MainWindow::onChangePasswd() {
     }
 
     QByteArray newPasswd;
-    if(getNewPassword(name, newPasswd)) {
-        if(user) {
+    if(getNewPassword(name, newPasswd))
+    {
+        if(user)
             mUserManager->changePassword(user, newPasswd);
-        }
-        if(group) {
+
+        if(group)
             mUserManager->changePassword(group, newPasswd);
-        }
     }
 }
 
@@ -265,6 +275,18 @@ void MainWindow::onRowActivated(const QModelIndex& /*index*/)
 {
     onEditProperties();
 }
+
+void MainWindow::onRowSelected()
+{
+    bool noRowSelected = (ui.tabWidget->currentIndex() == PageUsers)
+                             ? ui.userList->selectedItems().isEmpty()
+                             : ui.groupList->selectedItems().isEmpty();
+
+    ui.actionDelete->setEnabled(!noRowSelected);
+    ui.actionProperties->setEnabled(!noRowSelected);
+    ui.actionChangePasswd->setEnabled(!noRowSelected);
+}
+
 
 void MainWindow::onEditProperties()
 {
@@ -275,7 +297,8 @@ void MainWindow::onEditProperties()
 
         QTreeWidgetItem* item = ui.userList->currentItem();
         UserInfo* user = userFromItem(item);
-        if(user) {
+        if(user)
+        {
             UserInfo newSettings(*user);
             UserDialog dlg(mUserManager, &newSettings, this);
             if(dlg.exec() == QDialog::Accepted)
@@ -291,7 +314,8 @@ void MainWindow::onEditProperties()
 
         QTreeWidgetItem* item = ui.groupList->currentItem();
         GroupInfo* group = groupFromItem(item);
-        if(group) {
+        if(group)
+        {
             GroupInfo newSettings(*group);
             GroupDialog dlg(mUserManager, &newSettings, this);
             if(dlg.exec() == QDialog::Accepted)

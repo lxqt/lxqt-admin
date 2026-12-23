@@ -57,6 +57,7 @@ private Q_SLOTS:
     void onChangePasswd();
     void reload();
     void onRowActivated(const QModelIndex& index);
+    void onRowSelected();
 
 private:
     Ui::MainWindow ui;
