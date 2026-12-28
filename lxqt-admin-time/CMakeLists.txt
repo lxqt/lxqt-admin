@@ -1,8 +1,3 @@
-# build static helper class first
-include_directories (
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 set(lxqt-admin-time_HDRS
     timeadmindialog.h
     datetime.h
@@ -33,9 +28,6 @@ set(lxqt-admin-time_UIS
     datetime.ui
     timezone.ui
 )
-
-qt6_wrap_cpp(MOCS ${lxqt-admin-time_MOCS})
-qt6_wrap_ui(UIS ${lxqt-admin-time_UIS})
 
 # Translations **********************************
 lxqt_translate_ts(lxqt-admin-time_QM_FILES
@@ -68,8 +60,7 @@ endif()
 
 add_executable(lxqt-admin-time
     ${lxqt-admin-time_SRCS}
-    ${UIS}
-    ${MOCS}
+    ${lxqt-admin-time_MOCS}
     ${DESKTOP_FILES}
     ${lxqt-admin-time_QM_FILES}
     ${lxqt-admin-time_QM_LOADER}
