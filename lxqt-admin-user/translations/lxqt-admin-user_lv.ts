@@ -54,7 +54,7 @@
     <message>
         <location filename="../mainwindow.ui" line="59"/>
         <source>Login Name</source>
-        <translation>Pieteikšanās vārds</translation>
+        <translation>Pierakstīšanās vārds</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="64"/>
@@ -200,7 +200,7 @@
     <message>
         <location filename="../userdialog.ui" line="33"/>
         <source>Login name:</source>
-        <translation>Pieteikšanās vārds:</translation>
+        <translation>Pierakstīšanās vārds:</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="53"/>
@@ -235,7 +235,7 @@
     <message>
         <location filename="../userdialog.ui" line="115"/>
         <source>Login shell:</source>
-        <translation>Pieteikšanās čaula:</translation>
+        <translation>Pierakstīšanās čaula:</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="132"/>
