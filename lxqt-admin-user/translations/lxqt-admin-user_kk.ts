@@ -16,7 +16,7 @@
     <message>
         <location filename="../groupdialog.ui" line="30"/>
         <source>Default</source>
-        <translation>Бастапқы</translation>
+        <translation>Әдепкі</translation>
     </message>
     <message>
         <location filename="../groupdialog.ui" line="40"/>
@@ -26,7 +26,7 @@
     <message>
         <location filename="../groupdialog.ui" line="47"/>
         <source>Users belong to this group:</source>
-        <translation>Осы топқа жататын пайдаланушылар:</translation>
+        <translation>Осы топтың пайдаланушылары:</translation>
     </message>
     <message>
         <location filename="../groupdialog.cpp" line="64"/>
@@ -36,7 +36,7 @@
     <message>
         <location filename="../groupdialog.cpp" line="64"/>
         <source>The group name cannot be empty.</source>
-        <translation>Топ атауы бос болмауы тиіс.</translation>
+        <translation>Топ атауы бос болмауы керек.</translation>
     </message>
 </context>
 <context>
@@ -44,7 +44,7 @@
     <message>
         <location filename="../mainwindow.ui" line="14"/>
         <source>User and Group Settings</source>
-        <translation>Пайдаланушы және топ баптаулары</translation>
+        <translation>Пайдаланушылар мен топтар баптаулары</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="40"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../mainwindow.ui" line="59"/>
         <source>Login Name</source>
-        <translation>Логин аты</translation>
+        <translation>Кіру аты</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="64"/>
@@ -64,7 +64,7 @@
     <message>
         <location filename="../mainwindow.ui" line="69"/>
         <source>Full Name</source>
-        <translation>Толық аты</translation>
+        <translation>Толық аты-жөні</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="74"/>
@@ -89,7 +89,7 @@
     <message>
         <location filename="../mainwindow.ui" line="111"/>
         <source>Name</source>
-        <translation>Аты</translation>
+        <translation>Атауы</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="116"/>
@@ -150,7 +150,7 @@
     <message>
         <location filename="../mainwindow.ui" line="212"/>
         <source>Change password for the selected user or group</source>
-        <translation>Таңдалған пайдаланушы немесе топ үшін парольді өзгерту</translation>
+        <translation>Таңдалған пайдаланушының немесе топтың паролін өзгерту</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="179"/>
@@ -162,22 +162,22 @@
     <message>
         <location filename="../mainwindow.cpp" line="179"/>
         <source>Are you sure you want to delete the selected user?</source>
-        <translation>Таңдалған пайдаланушыны өшіруді шынымен қалайсыз ба?</translation>
+        <translation>Таңдалған пайдаланушыны өшіру керек пе?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="194"/>
         <source>Are you sure you want to delete the selected group?</source>
-        <translation>Таңдалған топты өшіруді шынымен қалайсыз ба?</translation>
+        <translation>Таңдалған топты өшіру керек пе?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="206"/>
         <source>Input the new password for %1:</source>
-        <translation>%1 үшін жаңа парольді енгізіңіз:</translation>
+        <translation>«%1» үшін жаңа парольді енгізіңіз:</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="216"/>
         <source>Are you sure you want to set a empty password?</source>
-        <translation>Бос парольді орнатуды шынымен қалайсыз ба?</translation>
+        <translation>Бос пароль орнату керек пе?</translation>
     </message>
 </context>
 <context>
@@ -195,12 +195,12 @@
     <message>
         <location filename="../userdialog.ui" line="43"/>
         <source>Full name:</source>
-        <translation>Толық аты:</translation>
+        <translation>Толық аты-жөні:</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="33"/>
         <source>Login name:</source>
-        <translation>Логин аты:</translation>
+        <translation>Кіру аты:</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="53"/>
@@ -210,7 +210,7 @@
     <message>
         <location filename="../userdialog.ui" line="60"/>
         <source>Default</source>
-        <translation>Бастапқы</translation>
+        <translation>Әдепкі</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="70"/>
@@ -225,7 +225,7 @@
     <message>
         <location filename="../userdialog.ui" line="91"/>
         <source>The user belongs to the following groups:</source>
-        <translation>Пайдаланушы келесі топтарға жатады:</translation>
+        <translation>Пайдаланушы мына топтарға жатады:</translation>
     </message>
     <message>
         <location filename="../userdialog.ui" line="109"/>
@@ -250,7 +250,7 @@
     <message>
         <location filename="../userdialog.cpp" line="120"/>
         <source>The user name cannot be empty.</source>
-        <translation>Пайдаланушы аты бос болмауы керек.</translation>
+        <translation>Пайдаланушының аты бос болмауы керек.</translation>
     </message>
 </context>
 <context>
@@ -258,7 +258,7 @@
     <message>
         <location filename="../usermanager.cpp" line="229"/>
         <source>&lt;strong&gt;Action (%1) failed:&lt;/strong&gt;&lt;br/&gt;&lt;pre&gt;%2&lt;/pre&gt;</source>
-        <translation>&lt;strong&gt;Әрекет (%1) сәтсіз аяқталды:&lt;/strong&gt;&lt;br/&gt;&lt;pre&gt;%2&lt;/pre&gt;</translation>
+        <translation>&lt;strong&gt;(%1) әрекеті сәтсіз аяқталды:&lt;/strong&gt;&lt;br/&gt;&lt;pre&gt;%2&lt;/pre&gt;</translation>
     </message>
 </context>
 </TS>

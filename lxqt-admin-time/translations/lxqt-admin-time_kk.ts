@@ -21,7 +21,7 @@
     <message>
         <location filename="../datetime.ui" line="70"/>
         <source>Enable network time synchronization (NTP)</source>
-        <translation>Желілік уақытты синхрондауын іске қосу (NTP)</translation>
+        <translation>Уақытты желі арқылы синхрондауды іске қосу (NTP)</translation>
     </message>
     <message>
         <location filename="../datetime.ui" line="77"/>
@@ -71,17 +71,17 @@
     <message>
         <location filename="../timeadmindialog.cpp" line="159"/>
         <source>Change RTC to be in localtime requires a reboot</source>
-        <translation>RTC жергілікті уақытқа орнату қайта іске қосуды талап етеді</translation>
+        <translation>Аппараттық сағатты жергілікті уақытқа ауыстыру үшін компьютерді қайта жүктеу керек</translation>
     </message>
     <message>
         <location filename="../timeadmindialog.cpp" line="160"/>
         <source>Change RTC to be in UTC requires a reboot</source>
-        <translation>RTC мәнін UTC етіп орнату қайта іске қосуды талап етеді</translation>
+        <translation>Аппараттық сағатты UTC уақытына ауыстыру үшін компьютерді қайта жүктеу керек</translation>
     </message>
     <message>
         <location filename="../timeadmindialog.cpp" line="161"/>
         <source>Reboot required</source>
-        <translation>Қайта іске қосылу керек</translation>
+        <translation>Қайта жүктеу керек</translation>
     </message>
 </context>
 <context>
@@ -89,7 +89,7 @@
     <message>
         <location filename="../timezone.ui" line="19"/>
         <source>Your current timezone:</source>
-        <translation>Сіздің ағымдағы уақыт белдеуіңіз:</translation>
+        <translation>Ағымдағы уақыт белдеуіңіз:</translation>
     </message>
     <message>
         <location filename="../timezone.ui" line="32"/>
